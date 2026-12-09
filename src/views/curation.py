@@ -1,4 +1,5 @@
 from datetime import datetime
+from typing import Callable
 
 import streamlit as st
 from requests import RequestException
@@ -17,6 +18,7 @@ from src.services.approved_packages import can_publish, publish_approved_package
 from src.services.faq_drafts import load_draft_packages, save_draft_review
 from src.services.output_packages import list_output_packages
 from src.services.curation_store import export_approved, load_reviews, save_review
+from src.ui import page_header
 from src.utils.regex_patterns import (
     EXTRA_NEWLINES_RE,
     HASHTAG_TOKEN_RE,
@@ -221,7 +223,8 @@ def render_approved_upload(package: dict) -> None:
 
 
 def render_curation() -> None:
-    st.header("Curadoria")
+    page_header("Curadoria",
+                "Realize a curadoria dos conteúdos sugeridos, realizando a revisão e a aprovação/rejeição dos mesmos.", "Análise / Curadoria")
     if "packages" not in st.session_state:
         st.session_state["packages"] = load_suggested_content()
     packages = {p["linked_batch_id"]                : p for p in st.session_state["packages"] + load_draft_packages()}
