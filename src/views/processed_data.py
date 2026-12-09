@@ -9,12 +9,14 @@ import streamlit as st
 
 from src.config import DATA_DIR
 from src.services.processed_duckdb import DATABASE_LOCK, refresh_oci_database
+from src.ui import page_header
 
 logger = logging.getLogger(__name__)
 
 
 def render_processed_data() -> None:
-    st.header("Dados processados")
+    page_header("Dados Processados",
+                "Verifique o registro dos dados coletados e processados.", "Operação / Dados processados")
     st.caption(
         "Registros coletados e avaliados, disponíveis para consulta por fonte e tag.")
     database = DATA_DIR / "communitylab_oci.duckdb"
