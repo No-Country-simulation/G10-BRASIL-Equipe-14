@@ -186,6 +186,7 @@ Para mais detalhes, consulte o documento de [Especificação de Arquitetura](doc
 │   ├── 📁 meetings/                           # Atas das reuniões e rituais ágeis
 |   ├── 📁 notes/                              # Notas gerais e guias de contribuição
 │   ├── 📁 specs/                              # Especificações funcionais e técnicas (SDDs)
+│   └── 📄 dicionario_dados.md                 # Especificação dos fluxos de execução do n8n 
 │   └── 📄 escopo_projeto.md                   # Especificação do escopo e requisitos
 │
 ├── 📁 n8n/                                    # Orquestração e workflows locais
