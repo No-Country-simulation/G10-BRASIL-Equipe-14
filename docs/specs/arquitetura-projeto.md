@@ -6,7 +6,7 @@ de Transformação e Distribuição para Comunidades Digitais
 - **Status:** Aprovado / Em Implementação
 - **Versão:** 3.0
 - **Data de Elaboração:** 18 de Outubro de 2026
-- **Última Atualização:** 21 de Novembro de 2026
+- **Última Atualização:** 08 de Dezembro de 2026
 
 
 ---
@@ -33,7 +33,7 @@ O **CommunityLab** é um ecossistema projetado para transformar discussões, dú
 
 A arquitetura orienta-se por cinco princípios fundamentais:
 
-1. **Custo Zero Estrito (Cost-Free):** Operação total dentro das cotas Always Free da Oracle Cloud Infrastructure (OCI) e planos gratuitos de APIs (Google Gemini, Groq, Stack Exchange API, Mastodon API e Hacker News API).
+1. **Custo Zero Estrito (Cost-Free):** Operação total dentro das cotas Always Free da Oracle Cloud Infrastructure (OCI) e planos gratuitos de APIs (NVIDIA API, OpenRouter, Stack Exchange API, Mastodon API e Hacker News API).
 
 2. **Desacoplamento por Contratos (Contract-Driven):** As camadas comunicam-se exclusivamente via esquemas contratuais em JSON Schema (`input_schema.json` e `output_schema.json`), permitindo desenvolvimento e testes independentes.
 
@@ -49,7 +49,7 @@ A arquitetura orienta-se por cinco princípios fundamentais:
 
 O diagrama abaixo representa a implementação atual da arquitetura do pipeline do projeto.
 
-![Diagrama de Arquitetura](/docs/assets/pipeline-architecture-v2.png) 
+![Diagrama de Arquitetura](../assets/pipeline-architecture-v2.gif) 
 
 <p align= center>Fig. 01 - Arquitetura do pipeline multicanal</p>
 
@@ -60,11 +60,12 @@ O diagrama abaixo representa a implementação atual da arquitetura do pipeline 
 | Camada | Tecnologia / Ferramenta | Responsabilidade Técnica | Justificativa Arquitetural |
 | --- | --- | --- | --- |
 | **Entradas** | APIs REST, JSON e CSV | Coleta dados das APIs de Stack Exchange, Mastodon e Hacker News e aceita conteúdo manual pela interface. | Normaliza múltiplas fontes sem acoplar a interface aos provedores externos. |
-| **Orquestração** | **n8n** | Executa coletores, merges, triagem, roteamento, adaptação editorial e download do bucket. | Orquestração visual self-hosted, versionada como workflows JSON em `n8n/workflows/`. |
+| **Orquestração** | **n8n** (Docker Compose) | Executa coletores, merges, triagem, roteamento, adaptação editorial, consulta de resultados processados no WF12 e chat analítico no WF13. | Orquestração visual self-hosted, versionada como workflows JSON em `n8n/workflows/`. |
 | **Interface e Curadoria** | **Streamlit** + Python 3.11 | Exibe dashboards, processa ingestão, registra revisões HITL e exporta JSON aprovado. | Permite operação interna sem desenvolver uma aplicação web separada. |
-| **Engenharia de Dados** | **DuckDB** + JSON Schema | Mantém o snapshot consolidado `communitylab_oci.duckdb`, o banco `curadoria.duckdb` das revisões humanas e dados processados locais. | Processamento local rápido e separação entre dados analíticos e estado da curadoria. |
-| **Motor de LLM** | **Google Gemini / Groq / Nvidia API / Open Router** | Extrai sentimento, tópicos, relevância e sugere a classificação editorial. | APIs gratuitas ou de baixo custo podem ser escolhidas sem alterar o contrato do projeto. |
+| **Engenharia de Dados** | **DuckDB** + JSON Schema | Mantém `communitylab_oci.duckdb` como snapshot analítico consolidado, `curadoria.duckdb` como estado das revisões humanas e `duckdb_ui.duckdb` como banco auxiliar opcional da DuckDB UI. | Processamento local rápido e separação entre dados analíticos, interface auxiliar e estado da curadoria. |
+| **Motor de LLM** | **NVIDIA / OpenRouter** | Os modelos participam da triagem, classificação e análise de sentimentos. | Provedores separados por finalidade permitem gerar classificações editoriais e respostas analíticas sem acoplamento direto ao OCI. |
 | **Persistência** | **OCI Object Storage** | Guarda dados brutos, processados e pacotes aprovados em pastas estruturadas. | Mantém os artefatos disponíveis para n8n e Streamlit dentro da cota OCI Always Free. |
+| **Rastreabilidade e Auditoria** | **Langsmith** | Realiza a rastreabilidade das LLMs utilizadas em cada fluxo do n8n. | Mantém os registros para fins de rastreabilidade e auditoria. |
 
 ---
 
@@ -75,7 +76,7 @@ O fluxo operacional de dados divide-se em 5 estágios:
 ```text
 Entradas
   ├── APIs REST (Stack Exchange, Mastodon e Hacker News)
-  └── Upload manual (JSON ou CSV)
+  └── Upload manual (JSON bruto)
            |
            v
 n8n - ingestão, higienização, LLM e adaptação por canal
@@ -97,7 +98,7 @@ OCI Object Storage - pacote aprovado e distribuível
 
 1. Os workflows do n8n consultam Stack Exchange, Mastodon e Hacker News.
 
-2. A ingestão manual pelo Streamlit valida JSON ou CSV com `input_schema.json` e envia cada registro ao webhook `/webhook/ingestion`.
+2. A ingestão manual pelo Streamlit valida JSON com `input_schema.json` e envia cada registro ao webhook `/webhook/ingestion`.
 
 3. O webhook e os coletores persistem os payloads brutos localmente em `data/raw/` ou no bucket OCI, conforme o workflow configurado.
 

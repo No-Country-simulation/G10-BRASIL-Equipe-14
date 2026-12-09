@@ -1,10 +1,10 @@
 # Escopo do Projeto
 
-* **Projeto:** CommunityLab - Motor Inteligente
-de Transformação e Distribuição para Comunidades Digitais
+* **Projeto:** CommunityLab - Motor Inteligente de Transformação e Distribuição para Comunidades Digitais
 * **Responsáveis:** Equipe 14 - Turma G10
-* **Versão:** 2.0 (Semana 1)
+* **Versão:** 2.1 (Semana 5 - Revisão Final)
 * **Data de Elaboração:** 22 de Outubro de 2026
+* **Última Atualização:** 22 de Novembro de 2026
 
 ---
 
@@ -92,7 +92,7 @@ Desenvolver um MVP funcional capaz de ingerir dados de comunidades, orquestrar t
 
 | ID | Categoria | Descrição |
 | :--- | :--- | :--- |
-| **RNF-01** | **Custo Zero (Cost-Free)** | Toda a solução deve operar estritamente dentro de planos gratuitos: OCI Always Free, instâncias locais gratuitas (Docker/n8n) e free tiers de LLMs (Google Gemini API, Groq ou modelos abertos locais via Ollama). |
+| **RNF-01** | **Custo Zero (Cost-Free)** | Toda a solução deve operar estritamente dentro de planos gratuitos: OCI Always Free, instâncias locais gratuitas (Docker/n8n) e tiers gratuitos de APIs de LLM (**OpenRouter** e **NVIDIA API**, conforme formalizado na [ADR-007](../docs/adr/007-adocao-de-openrouter-e-nvidia-llm.md)). |
 | **RNF-02** | **Desempenho no Tratamento Local** | A etapa de higienização, filtragem e normalização estrutural dos dados brutos deve ser executada localmente utilizando DuckDB e scripts Python, minimizando o consumo de memória RAM e processamento computacional. |
 | **RNF-03** | **Segurança e Privacidade** | Nenhuma credencial, segredo ou chave de API deve ser versionada no repositório; o carregamento deve ocorrer obrigatoriamente por meio de variáveis de ambiente (`.env`). |
 | **RNF-04** | **Resiliência e Fallback de LLM** | O pipeline de IA deve prever tratamento de erros e tolerância a limites de taxa (*rate limits*), suportando transição ou fila de retentativa em caso de indisponibilidade da API principal. |
@@ -108,7 +108,7 @@ Desenvolver um MVP funcional capaz de ingerir dados de comunidades, orquestrar t
 | :--- | :--- | :--- |
 | **Orquestração** | **n8n (Self-Hosted via Docker)** | Gerencia gatilhos de Webhook, nós condicionais e encadeamento de chamadas. |
 | **Engenharia de Dados** | **DuckDB + Python** | Limpeza, filtragem por tópicos e normatização estrutural de alto desempenho. |
-| **Motor de IA (LLM)** | **Google Gemini API** (Chave gratuita), **Grok** ou **Nvidia API / Ollama*** | Extração de sentimento, categorização e geração de copy dos ativos. |
+| **Motor de IA (LLM)** | **OpenRouter** e **NVIDIA API** *(Free Tiers)* | Extração de sentimento, categorização e geração de copy dos ativos (vide [ADR-007](../docs/adr/007-adocao-de-openrouter-e-nvidia-llm.md)). |
 | **Interface / Curadoria** | **Streamlit** | Painel visual para upload de lotes, visualização e aprovação humana (*Human-in-the-Loop*). |
 | **Armazenamento Nuvem** | **OCI Object Storage (Always Free)** | Repositório de documentos JSON consolidados (`pacote-distribuicao.json`). |
 | **Infraestrutura (Opcional)** | **OCI Compute (VM Linux Always Free)** | Hospedagem completa do n8n na nuvem para demonstração final. |
@@ -176,3 +176,4 @@ Desenvolver um MVP funcional capaz de ingerir dados de comunidades, orquestrar t
 |---|---|---|
 | Versão 1.0 | 18/10/26 | Adicionadas as especificações da arquitetura do projeto.|
 | Versão 2.0 | 22/10/26 | Adicionada a Hacker News API como fonte de dados, junto ao Stack Overflow/Stack Exchange API e Mastodon API. Reorganização do tópico 7. Project Model Canvas após o tópico 6. Limites do Escopo para manter o mesmo contexto de leitura. |
+| Versão 2.1 | 22/11/26 | Atualização dos provedores de LLM ativos (RNF-01 e Seção 5) para **OpenRouter** e **NVIDIA API**, em conformidade com a ADR-007. |

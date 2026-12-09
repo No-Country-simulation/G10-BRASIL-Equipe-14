@@ -1,7 +1,7 @@
 # OCI Object Storage (Terraform)
 
 Infraestrutura como código para o bucket descrito em
-[`docs/specs/oci-object-storage-n8n.md`](../../../docs/specs/oci-object-storage-n8n.md):
+[`docs/specs/oci-object-storage-n8n.md`](../../../../docs/specs/oci-object-storage-n8n.md):
 
 - Região `sa-saopaulo-1`
 - Bucket `communitylab-assets`, privado (`NoPublicAccess`), camada Standard

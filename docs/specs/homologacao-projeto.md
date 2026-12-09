@@ -1,4 +1,4 @@
-# Plano de homologação — S4-01
+# Plano de homologação
 
 - Issue: #24
 - Branch: feat/S4-01-end-to-end-validation
@@ -102,7 +102,7 @@ Base das URLs: `https://bot.rsa.ia.br`. Todos foram informados como ativos e vin
 - **Data:** 17/11/2026.
 - **Workflow:** [wf09_triagem-llm-router_mastodon](https://bot.rsa.ia.br/workflow/yyCSYXsAjrxShN4N).
 - **Responsabilidades:** alterações, publicação e chamada PowerShell realizadas pelo responsável pelo ambiente; configuração e execução consultadas pelo assistente em modo de leitura.
-- **Escopo:** verificar parâmetros via Webhook, limite, preservação de identificadores/datas, avaliações e retorno dos nós de upload. Não constitui execução de um dos três cenários completos da S4-01.
+- **Escopo:** verificar parâmetros via Webhook, limite, preservação de identificadores/datas, avaliações e retorno dos nós de upload. Não constitui execução de um dos três cenários completos definidos na issue S4-01.
 
 #### Contrato e alterações realizadas
 

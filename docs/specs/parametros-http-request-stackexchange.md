@@ -77,11 +77,11 @@ _Endpoints_ que podem ser úteis para o projeto.
 * `intitle` e `nottagged` são parâmetros de busca, não parâmetros gerais de `/questions`. Para busca avançada, utlizar `/search/advanced` quando precisar combinar diversos critérios.
 
 A disponibilidade e a interpretação dos parâmetros dependem do endpoint. Seguem referências:
-* [Perguntas](https://api.stackexchange.com/docs/questions?utm_source=chatgpt.com)
-* [Busca](https://api.stackexchange.com/docs/search?utm_source=chatgpt.com)
-* [Busca avançada](https://api.stackexchange.com/docs/advanced-search?utm_source=chatgpt.com)
-* [Respostas](https://api.stackexchange.com/docs/answers?utm_source=chatgpt.com)
-* [Tags](https://api.stackexchange.com/docs/tags?utm_source=chatgpt.com)
+* [Perguntas](https://api.stackexchange.com/docs/questions)
+* [Busca](https://api.stackexchange.com/docs/search)
+* [Busca avançada](https://api.stackexchange.com/docs/advanced-search)
+* [Respostas](https://api.stackexchange.com/docs/answers)
+* [Tags](https://api.stackexchange.com/docs/tags)
 
 
 ## 4. Parâmetros comuns que vale mapear no n8n

@@ -199,7 +199,7 @@ git push -u origin feat/S1-XX-webhook-n8n
 
 4. Ao criar a PR, o GitHub move automaticamente a issue para a coluna **In Review** (Em Revisão). Marque pelo menos 1 colega para revisar.
 
-5. Para atualizações da branch `develop` na branch atual e casos de conflitos de arquivos na PR, favor ler o arquivo `docs/notes/git-rebase-guide.md` salvo na pasta [/docs/notes](/docs/notes/) com orientações práticas sobre esses processos.
+5. Para atualizações da branch `develop` na branch atual e casos de conflitos de arquivos na PR, favor ler o arquivo `docs/notes/git-rebase-guide.md` salvo na pasta [/docs/notes](../notes/) com orientações práticas sobre esses processos.
 
 ### Passo 5: Concluir a tarefa
 
