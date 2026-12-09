@@ -224,7 +224,7 @@ def render_approved_upload(package: dict) -> None:
 
 def render_curation() -> None:
     page_header("Curadoria",
-                "Realize a curadoria dos conteúdos sugeridos, realizando a revisão e a aprovação/rejeição dos mesmos.", "Análise / Curadoria")
+                "Os ativos disponíveis para curadoria possuem conteúdo sugerido para revisão (edição, aprovação ou rejeição).", "Análise / Curadoria")
     if "packages" not in st.session_state:
         st.session_state["packages"] = load_suggested_content()
     packages = {p["linked_batch_id"]                : p for p in st.session_state["packages"] + load_draft_packages()}
