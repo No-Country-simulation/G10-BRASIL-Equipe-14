@@ -136,7 +136,7 @@ Abaixo, encontram-se os principais produtos e artefatos desenvolvidos no projeto
   <em>Fig. 02 - Demo da aplicação</em>
 </p>
 
-<p align="center"><strong>Vídeo de apresentação do projeto:</strong></p>
+<p align="left"><strong>Vídeo de apresentação do projeto:</strong></p>
 
 [![Vídeo de Apresentação do Projeto](https://img.youtube.com/vi/RckxB_mrOSc/0.jpg)](https://www.nocountry.tech/showcase/hackathon-one-g10-brasil/equipo-14)
 
