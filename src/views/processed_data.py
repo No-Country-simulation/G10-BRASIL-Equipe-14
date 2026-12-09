@@ -1,6 +1,5 @@
 """Consulta do snapshot OCI já carregado no DuckDB."""
 
-from collections.abc import Callable
 from datetime import timezone
 import logging
 from traceback import format_tb

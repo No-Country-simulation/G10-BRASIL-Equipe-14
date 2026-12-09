@@ -1,5 +1,4 @@
 from datetime import datetime
-from typing import Callable
 
 import streamlit as st
 from requests import RequestException
