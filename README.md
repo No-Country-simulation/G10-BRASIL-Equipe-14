@@ -41,16 +41,17 @@ O **CommunityLab** é um ecossistema inteligente de automação projetado para t
 
 * [1. Problema](#1-problema)
 * [2. Objetivo](#2-objetivo)
-* [3. Tecnologias](#3-tecnologias)
-* [4. Metodologia](#4-metodologia)
-* [5. Entregáveis](#5-entregáveis)
-* [6. Demo](#6-demo)
-* [7. Arquitetura da Solução](#7-arquitetura-da-solução)
-* [8. Estrutura de Diretórios](#8-estrutura-de-diretórios)
-* [9. Como Executar](#9-como-executar)
-* [10. Limitações e Próximos Passos](#10-limitações-e-próximos-passos)
-* [11. Documentação](#11-documentação)
-* [12. Equipe](#12-equipe)
+* [3. Diferenciais Técnicos](#3-diferenciais-técnicos)
+* [4. Tecnologias](#4-tecnologias)
+* [5. Metodologia](#5-metodologia)
+* [6. Entregáveis](#6-entregáveis)
+* [7. Demo](#7-demo)
+* [8. Arquitetura da Solução](#8-arquitetura-da-solução)
+* [9. Estrutura de Diretórios](#9-estrutura-de-diretórios)
+* [10. Como Executar](#10-como-executar)
+* [11. Limitações e Próximos Passos](#11-limitações-e-próximos-passos)
+* [12. Documentação](#12-documentação)
+* [13. Equipe](#13-equipe)
 
 ---
 
@@ -62,39 +63,50 @@ Equipes que acompanham comunidades técnicas lidam com canais dispersos, como Di
 
 ## 2. Objetivo
 
-Desenvolvimento de um MVP funcional capaz de resolver esse gargalo, capaz de unificar a ingestão de dados de comunidades, orquestrar triagens com IA, permitir curadoria humana (*Human-in-the-Loop*) e persistir pacotes de conteúdo estruturados na nuvem OCI. 
+Desenvolver um MVP funcional com o intuito de apoiar times de marketing e comunidade a transformar interações dispersas de fórums e redes sociais em ativos prontos para aquisição por meio de inteligência artigicial e curadoria editorial.
 
 ---
 
-## 3. Tecnologias
+## 3. Diferenciais técnicos
 
-* **Linguagem:** Python 3.11+
-* **Interface / Curadoria:** Streamlit
-* **Engenharia de Dados:** DuckDB, Pandas, JSON Schema
-* **Orquestração:** n8n (Docker)
-* **Modelos de IA Gratuitos:** Google Gemini API (Camada Gratuita) / Groq / Nvidia API / OpenRouter
-* **Cloud & Armazenamento:** Oracle Cloud Infrastructure (OCI Object Storage Always Free)
-* **Versionamento:** Git e GitHub
+1. **Arquitetura custo zero:** Combinação estratégica de cotas gratuitas (OCI Always Free, APIs gratuitas de LLMs e ferramentas open-source) containerizada com Docker.
 
----
+2. **Curadoria Humana (Human-in-the-loop):** Interface em Streamlit para revisão editorial (edição, aprovação ou rejeição) antes da publicação.
 
-## 4. Metodologia
+3. **Observabilidade de LLMs:** Monitoramento de latência, consumo de tokens e falhas por execução com LangSmith.
 
-Desenvolvimento iterativo com adoção das cerimônias Scrum e gestão de tarefas pela equipe via quadro Kanban através do GitHub Projects ao longo de 6 semanas:
+4. **Qualidade e governança de dados:** **318** testes automatizados em Pytest, validação estrita de schemas e documentação completa de arquitetura e fluxos.
 
-**Kanban do Projeto:**
-<p align="left">
-  <a href="https://github.com/orgs/No-Country-simulation/projects/565/views/1">
-        <img src="https://img.shields.io/badge/GitHub_Project-Kanban-1074e7?style=flat-square&logo=github&logoColor=white" alt="Kanban do Projeto" />
-  </a>
-</p>
-
+5. **Interface responsiva:** Experiência adaptada para desktop, tablet e mobile.
 
 ---
 
-## 5. Entregáveis
+ ## 4. Tecnologias
 
-Abaixo, encontram-se os principais produtos e artefatos desenvolvidos pelo projeto:
+| Categoria | Tecnologia | Função no Projeto |
+| --- | --- | --- |
+| **Linguagem** | ![Python](https://img.shields.io/badge/Python-3.11-3776AB?style=flat-square&logo=python&logoColor=white) | Desenvolve o núcleo da aplicação, scripts de manipulação de dados. |
+| **Interface / Curadoria** | ![Streamlit](https://img.shields.io/badge/Streamlit-FF4B4B?style=flat-square&logo=streamlit&logoColor=white) | Disponibiliza o painel interativo de análise, assistente conversacional e curadoria humana (*Human-in-the-Loop*). |
+| **Engenharia de Dados** | ![DuckDB](https://img.shields.io/badge/DuckDB-FFF000?style=flat-square&logo=duckdb&logoColor=black) ![Pandas](https://img.shields.io/badge/Pandas-150458?style=flat-square&logo=pandas&logoColor=white) ![JSON Schema](https://img.shields.io/badge/JSON%20Schema-000000?style=flat-square&logo=json&logoColor=white) | Executa consultas analíticas em memória, transforma lotes e valida rigorosamente os contratos de dados. |
+| **Testes Automatizads** | ![pytest](https://img.shields.io/badge/pytest-0A9EDC?style=flat-square&logo=pytest&logoColor=white) | Executa a suíte de testes automatizados para validar regras de negócio, fluxos e integridade do sistema. |
+| **Orquestração** | ![n8n](https://img.shields.io/badge/n8n-EA4B71?style=flat-square&logo=n8n&logoColor=white) | Automatiza a ingestão das fontes, o roteamento dos dados e a execução dos fluxos com agentes de IA. |
+| **Conteinerização** | ![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white) | Isola e padroniza a execução dos serviços em contêineres para ambiente reproduzível. |
+| **Modelos de IA Gratuitos** | ![NVIDIA](https://img.shields.io/badge/NVIDIA%20API-76B900?style=flat-square&logo=nvidia&logoColor=white) ![OpenRouter](https://img.shields.io/badge/OpenRouter-6467F2?style=flat-square&logo=openai&logoColor=white) | Realiza a análise de sentimentos, extração de tópicos, cálculo de relevância e geração dos ativos editoriais. |
+| **Observabilidade & Auditoria** | ![LangSmith](https://img.shields.io/badge/LangSmith-1C3C3C?style=flat-square&logo=langchain&logoColor=white) | Monitora e rastreia latência, consumo de tokens e eventuais falhas nas execuções dos modelos de IA. |
+| **Cloud & Armazenamento** | ![Oracle Cloud](https://img.shields.io/badge/OCI-F80000?style=flat-square&logo=oracle&logoColor=white) | Persiste de forma auditável os dados brutos, lotes processados e pacotes de conteúdo aprovados. |
+| **Versionamento** | ![Git](https://img.shields.io/badge/Git-F05032?style=flat-square&logo=git&logoColor=white) ![GitHub](https://img.shields.io/badge/GitHub-181717?style=flat-square&logo=github&logoColor=white) | Gerencia o controle de versão do código-fonte, revisões e documentação técnica do repositório. |
+
+---
+
+## 5. Metodologia
+
+Desenvolvimento iterativo com adoção das cerimônias Scrum e gestão de tarefas pela equipe via quadro Kanban através do GitHub Projects ao longo de 6 semanas.
+
+---
+
+## 6. Entregáveis
+
+Abaixo, encontram-se os principais produtos e artefatos desenvolvidos no projeto:
 
 | Entregável | Formato / Plataforma | Descrição | Link de Acesso |
 | :--- | :--- | :--- | :--- |
@@ -108,41 +120,45 @@ Abaixo, encontram-se os principais produtos e artefatos desenvolvidos pelo proje
 
 ---
 
-## 6. Demo
+## 7. Demo
 
 <p align="center">
   <picture>
     <img src="./docs/assets/demo-communitylab.gif" alt="Demo da aplicação" width="80%">
   </picture>
   <br>
-  <em>Fig. 01 - Demo da aplicação</em>
+  <em>Fig. 02 - Demo da aplicação</em>
 </p>
+
+<p align="center"><strong>Vídeo de apresentação do projeto:</strong></p>
+
+[![Vídeo de Apresentação do Projeto](https://img.youtube.com/vi/RckxB_mrOSc/0.jpg)](https://www.nocountry.tech/showcase/hackathon-one-g10-brasil/equipo-14)
 
 ---
 
-## 7. Arquitetura da Solução
+## 8. Arquitetura da Solução
+
+1. **Ingestão automatizada:** Coleta de dados brutos via n8n (self-hosted) a partir de 3 fontes (Stack Overflow, Mastodon e Hacker News), além de upload manual de JSON/CSV.
+
+2. **Processamento e Agentes de IA:** Normalização, roteamento, análise de sentimentos, extração de tópicos e cálculo de score de relevância utilizando modelos gratuitos (NVIDIA API e OpenRouter), gerando 3 tipos de ativos: case de sucesso, conteúdo de newsletter e card de FAQ.
+
+3. **Curadoria Humana (Human-in-the-loop):** Os três ativos gerados são adicionados na tela de curadoria do Streamlit para revisão editorial (edição, aprovação ou rejeição) antes da publicação.
+
+4. **Persistência Auditável:** Armazenamento dos dados brutos, processados e pacotes aprovados no OCI Object Storage (Always Free), com processamento analítico em memória via DuckDB.
 
 <p align="center">
   <picture>
-    <source srcset="./docs/assets/pipeline-architecture-v2.gif" type="image/gif">
-    <img src="./docs/assets/pipeline-architecture-v2.png" alt="Arquitetura conceitual do pipeline multicanal" width="100%">
+    <img src="./docs/assets/pipeline-architecture-simplified.png" alt="Arquitetura simplificada do pipeline multicanal" width="100%">
   </picture>
   <br>
-  <em>Fig. 02 - Arquitetura do pipeline multicanal</em>
+  <em>Fig. 03 - Arquitetura simplificada do pipeline multicanal</em>
 </p>
 
-| Camada | Tecnologia / Ferramenta | Responsabilidade Técnica | Justificativa Arquitetural |
-| --- | --- | --- | --- |
-| **Entradas** | APIs REST, JSON e CSV | Coleta dados das APIs de Stack Exchange, Mastodon e Hacker News e aceita conteúdo manual pela interface. | Normaliza múltiplas fontes sem acoplar a interface aos provedores externos. |
-| **Orquestração** | **n8n** (Docker Compose) | Executa coletores, merges, triagem, roteamento, adaptação editorial, consulta de resultados processados no WF12 e chat analítico no WF13. | Orquestração visual self-hosted, versionada como workflows JSON em `n8n/workflows/`. |
-| **Interface e Curadoria** | **Streamlit** + Python 3.11 | Exibe dashboards, processa ingestão, registra revisões HITL e exporta JSON aprovado. | Permite operação interna sem desenvolver uma aplicação web separada. |
-| **Engenharia de Dados** | **DuckDB** + JSON Schema | Mantém `communitylab_oci.duckdb` como snapshot analítico consolidado, `curadoria.duckdb` como estado das revisões humanas e `duckdb_ui.duckdb` como banco auxiliar opcional da DuckDB UI. | Processamento local rápido e separação entre dados analíticos, interface auxiliar e estado da curadoria. |
-| **Motor de LLM** | **Gemini / Groq / NVIDIA / OpenRouter** | Os modelos participam da triagem, classificação e análise de sentimentos. | Provedores separados por finalidade permitem gerar classificações editoriais e respostas analíticas sem acoplamento direto ao OCI. |
-| **Persistência** | **OCI Object Storage** | Guarda dados brutos, processados e pacotes aprovados em pastas estruturadas. | Mantém os artefatos disponíveis para n8n e Streamlit dentro da cota OCI Always Free. |
+Para mais detalhes, consulte o documento de [Especificação de Arquitetura](docs/specs/arquitetura-projeto.md).
 
 ---
 
-## 8. Estrutura de Diretórios
+## 9. Estrutura de Diretórios
 
 ```
 ├── 📁 .github/                                # Governança do GitHub
@@ -208,7 +224,7 @@ Abaixo, encontram-se os principais produtos e artefatos desenvolvidos pelo proje
 
 ---
 
-## 9. Como Executar
+## 10. Como Executar
 
 ### Pré-requisitos
 
@@ -375,17 +391,19 @@ docker compose up -d --build
 
 ---
 
-## 10. Limitações e Próximos Passos
+## 11. Limitações e Próximos Passos
 
 * **Publicação multicanal:** A curadoria gera e valida conteúdos para LinkedIn, Mastodon, FAQ e newsletters, mas a publicação direta nas redes permanece fora do MVP e requer a integração das APIs oficiais de cada canal.
 
-* **Implantação em nuvem:** A solução é executada localmente com Docker Compose e utiliza OCI Object Storage para persistência; como próximo passo, o ambiente pode ser implantado em OCI Compute com configuração de domínio, HTTPS e monitoramento.
+* **Implantação em nuvem:** A solução é executada localmente com Docker Compose e utiliza OCI Object Storage para persistência. Como próximo passo, o ambiente pode ser implantado em OCI Compute com configuração de domínio, HTTPS e monitoramento.
 
 * **Resiliência e evolução operacional:** Ampliar o monitoramento das execuções do n8n, a cobertura de testes dos workflows, as políticas de retry e fallback dos provedores de IA e a observabilidade dos snapshots DuckDB.
 
+* **Interface visual:** Melhorar os aspectos de design e experiência do usuário no Streamlit.
+
 ---
 
-## 11. Documentação
+## 12. Documentação
 
 ### Arquitetura e Escopo
 - [Escopo do Projeto](docs/escopo-projeto.md)
@@ -407,9 +425,8 @@ docker compose up -d --build
 
 ---
 
-## 12. Equipe
+## 13. Equipe
 
-- [Gustavo Silva](https://github.com/Gustavotuur)
 - [Michael Dambock](https://github.com/dammi01)
 - [Ricieri Rosa](https://github.com/garcezrosa)
 - [Rodrigo Aguiar](https://github.com/RAguiarEng)
