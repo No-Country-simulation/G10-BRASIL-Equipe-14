@@ -1,6 +1,6 @@
-# Declaração de deploy na OCI — S4-01
+# Declaração de deploy na OCI
 
-Em **20/11/2026, no horário de São Paulo**, o CommunityLab foi publicado na OCI com acesso restrito à equipe em [communitylab.rsa.ia.br](https://communitylab.rsa.ia.br/). Este registro complementa a [homologação funcional da S4-01](homologacao-S4-01.md) da [issue #24](https://github.com/No-Country-simulation/G10-BRASIL-Equipe-14/issues/24).
+Em **20/11/2026, no horário de São Paulo**, o CommunityLab foi publicado na OCI com acesso restrito à equipe em [communitylab.rsa.ia.br](https://communitylab.rsa.ia.br/). Este registro complementa a [homologação funcional do projeto](./homologacao-projeto.md) da [issue #24](https://github.com/No-Country-simulation/G10-BRASIL-Equipe-14/issues/24).
 
 ## Revisão e ambiente
 

@@ -2,6 +2,11 @@
 .env
 .env.*
 !.env.example
+env/
+venv/
+.venv/
+ENV/
+!uv.lock
 *.pem
 *.key
 credentials*.json
@@ -29,13 +34,6 @@ wheels/
 *.egg-info/
 .installed.cfg
 *.egg
-
-# Ambientes virtuais
-env/
-venv/
-.venv/
-ENV/
-!uv.lock
 
 # Streamlit
 .streamlit/secrets.toml
