@@ -1,10 +1,10 @@
 # ADR-001: Definição do Escopo e Stack Base
 
-- **Projeto:** CommunityLab - Motor Inteligente
-de Transformação e Distribuição para Comunidades Digitais
+- **Projeto:** CommunityLab - Motor Inteligente de Transformação e Distribuição para Comunidades Digitais
 - **Responsáveis:** Equipe 14 - Turma G10
-- **Status:** Aprovado
+- **Status:** Parcialmente Superado pela [ADR-007](./007-adocao-de-openrouter-e-nvidia-llm.md) *(item 5 - Provedores de LLM)*
 - **Data de Elaboração:** 17 de Outubro de 2026
+- **Data de Revisão:** 22 de Novembro de 2026
 
 ---
 
