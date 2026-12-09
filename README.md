@@ -57,7 +57,13 @@ O **CommunityLab** é um ecossistema inteligente de automação projetado para t
 
 ## 1. Problema
 
-Equipes que acompanham comunidades técnicas lidam com canais dispersos, como Discord, Slack e fóruns online, onde depoimentos valiosos ficam perdidos em meio ao volume de dados diários. A isso se soma as dezenas de horas gastas para se realizar a triagem de forma manual e a baixa conversão, já que propagandas corporativas geram menos confiança do que recomendações de pares. 
+Equipes de marketing, comunidade e produto lidam com alto volume diário de interações em fóruns, chats, redes sociais e canais técnicos (como Stack Overflow, Mastodon e Hacker News), onde relatos reais de usuários, conquistas e dúvidas recorrentes se perdem nos históricos e *feeds*, gerando:
+
+* **Canais dispersos:** Depoimentos autênticos e sinais valiosos da comunidade ficam fragmentados e desaparecem no fluxo contínuo de mensagens.
+
+* **Triagem manual custosa:** Garimpar, classificar e estruturar esses relatos exige dezenas de horas de trabalho manual, sem escalabilidade ou padronização.
+
+* **Baixa confiança na mídia tradicional:** Conteúdos corporativos e anúncios pagos têm até 4 vezes menor confiança do que recomendações de pares. Segundo o levantamento Nielsen Consumer Trust (2021), 88% das pessoas confiam em recomendações de conhecidos frente a 23% em anúncios pagos.
 
 ---
 
